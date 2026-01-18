@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuerzas Psicológicas</title>
+    <!-- Importamos tipografías Redondas y Modernas -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. VARIABLES & RESET --- */
+        :root {
+            /* Colores Vibrantes */
+            --primary-blue: #2d98da;
+            --deep-blue: #3867d6;
+            --coral: #fc5c65;
+            --fuchsia: #eb3b5a;
+            --turq: #20bf6b;
+            
+            /* Gradientes */
+            --grad-main: linear-gradient(135deg, #3867d6 0%, #8854d0 100%);
+            --grad-warm: linear-gradient(135deg, #fc5c65 0%, #eb3b5a 100%);
+            --grad-cool: linear-gradient(135deg, #2d98da 0%, #20bf6b 100%);
+            
+            /* Estilos */
+            --bg-canvas: #f7f9fc;
+            --card-bg: #ffffff;
+            --text-dark: #2f3542;
+            --text-soft: #57606f;
+            
+            --radius-xl: 30px;
+            --radius-md: 20px;
+            --font-head: 'Nunito', sans-serif;
+            --font-body: 'Quicksand', sans-serif;
+            
+            --shadow-soft: 0 10px 40px rgba(45, 152, 218, 0.15);
+            --ease-bouncy: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-dark);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* Fondo sutil */
+            background-image: radial-gradient(circle at 10% 20%, rgba(45, 152, 218, 0.05) 0%, transparent 20%),
+                              radial-gradient(circle at 90% 80%, rgba(235, 59, 90, 0.05) 0%, transparent 20%);
+            padding-bottom: 100px; /* Espacio para el nav fijo */
+        }
+
+        /* --- UTILIDADES DE VISTA --- */
+        .view-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            width: 100%;
+            /* Eliminados los paddings gigantes superiores */
+            padding-top: 20px; 
+            padding-bottom: 40px;
+        }
+
+        .view-section.active {
+            display: block;
+            opacity: 1;
+            animation: floatUp 0.5s ease-out;
+        }
+
+        @keyframes floatUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-main {
+            background: var(--grad-main);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-family: var(--font-head);
+            font-weight: 900;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(56, 103, 214, 0.4);
+            transition: all 0.3s var(--ease-bouncy);
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(56, 103, 214, 0.6);
+        }
+
+        /* --- VISTA 1: INTRO (Ahora integrada con Test) --- */
+        #view-intro {
+            text-align: center;
+            padding: 30px 20px 0 20px; /* Espacio superior reducido */
+        }
+
+        .brand-title {
+            font-family: var(--font-head);
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: var(--grad-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        .intro-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-soft);
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            font-weight: 600;
+        }
+
+        /* --- SECCIÓN DE PREGUNTAS (Dentro de Intro/Test) --- */
+        #quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: #e1e8ef;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--grad-cool);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 20px;
+        }
+
+        .q-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+        }
+
+        .q-cat {
+            color: var(--coral);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .q-text {
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .option-btn {
+            background: #f1f5f9;
+            border: 2px solid transparent;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+            width: 100%;
+            text-align: left;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:hover {
+            background: white;
+            border-color: var(--deep-blue);
+            color: var(--deep-blue);
+            box-shadow: 0 5px 15px rgba(56, 103, 214, 0.1);
+        }
+
+        /* --- VISTA 2: INFORME --- */
+        .report-hero {
+            background: var(--card-bg);
+            border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .force-3d-container {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 15px;
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+
+        .force-name {
+            font-family: var(--font-head);
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .force-id {
+            font-size: 1rem;
+            color: var(--fuchsia);
+            font-weight: 700;
+        }
+
+        .report-body {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .insight-card {
+            background: white;
+            padding: 25px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 20px;
+            border-left: 5px solid var(--deep-blue);
+        }
+
+        .insight-card:nth-child(even) { border-left-color: var(--coral); }
+
+        .insight-title {
+            font-family: var(--font-head);
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            margin-bottom: 8px;
+        }
+
+        /* --- VISTA 3: MAPA --- */
+        #view-map {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .map-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .map-title {
+            font-family: var(--font-head);
+            font-weight: 900;
+            font-size: 2rem;
+            color: var(--deep-blue);
+        }
+
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .force-bubble {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-bouncy);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+        }
+
+        .force-bubble:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(45, 152, 218, 0.2);
+            border-color: var(--primary-blue);
+        }
+
+        .mini-3d-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 10px;
+        }
+
+        .mini-name {
+            font-family: var(--font-head);
+            font-weight: 800;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+
+        /* --- NAV BAR SIEMPRE VISIBLE --- */
+        .nav-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 8px 10px;
+            border-radius: 50px;
+            display: flex;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            z-index: 100;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .nav-item {
+            font-family: var(--font-head);
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--text-soft);
+            padding: 10px 20px;
+            border-radius: 40px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .nav-item.active {
+            background: var(--grad-cool);
+            color: white;
+            box-shadow: 0 5px 15px rgba(32, 191, 107, 0.3);
+        }
+
+        .nav-item:hover:not(.active) {
+            background-color: #f1f2f6;
+            color: var(--deep-blue);
+        }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(47, 53, 66, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 200;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            animation: popIn 0.3s var(--ease-bouncy);
+        }
+        
+        @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .brand-title { font-size: 2rem; }
+            .nav-item { padding: 8px 15px; font-size: 0.8rem; }
+            .q-text { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Definición de Gradientes SVG para gráficos 3D -->
+    <svg style="position: absolute; width: 0; height: 0; overflow: hidden;" version="1.1">
+        <defs>
+            <radialGradient id="grad-blue-3d" cx="30%" cy="30%" r="70%">
+                <stop offset="0%" style="stop-color:#a2dbf5;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#2d98da;stop-opacity:1" />
+            </radialGradient>
+            <radialGradient id="grad-fire-3d" cx="30%" cy="30%" r="70%">
+                <stop offset="0%" style="stop-color:#ff9f43;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#ee5253;stop-opacity:1" />
+            </radialGradient>
+            <radialGradient id="grad-mystic-3d" cx="30%" cy="30%" r="70%">
+                <stop offset="0%" style="stop-color:#a55eea;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#4b6584;stop-opacity:1" />
+            </radialGradient>
+            <radialGradient id="grad-earth-3d" cx="30%" cy="30%" r="70%">
+                <stop offset="0%" style="stop-color:#26de81;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#20bf6b;stop-opacity:1" />
+            </radialGradient>
+        </defs>
+    </svg>
+
+    <!-- NAV FLOTANTE (VISIBLE SIEMPRE) -->
+    <div class="nav-bar">
+        <div onclick="showSection('view-intro'); updateNav(this);" class="nav-item active">Test</div>
+        <div onclick="showSection('view-report'); updateNav(this);" class="nav-item">Informe</div>
+        <div onclick="showSection('view-map'); updateNav(this);" class="nav-item">Mapa</div>
+    </div>
+
+    <!-- VISTA 1: INTRO & TEST -->
+    <section id="view-intro" class="view-section active">
+        <h1 class="brand-title">Descubre tu<br>Fuerza Psicológica</h1>
+        <p class="intro-subtitle">Responde con honestidad para revelar el arquetipo que dirige tu energía mental.</p>
+        
+        <!-- Contenedor del Test -->
+        <div id="quiz-container">
+            <div class="progress-container"><div class="progress-fill" id="progress"></div></div>
+            
+            <div class="q-card" id="q-card">
+                <span class="q-cat" id="q-cat">DIMENSIÓN</span>
+                <h2 class="q-text" id="q-text">Cargando pregunta...</h2>
+                
+                <button class="option-btn" onclick="answer(0)" id="opt-a">Opción A</button>
+                <button class="option-btn" onclick="answer(1)" id="opt-b">Opción B</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISTA 2: INFORME PERSONAL -->
+    <section id="view-report" class="view-section">
+        <div class="report-hero">
+            <!-- Marcador de posición si no hay resultados -->
+            <div id="report-placeholder" style="padding: 40px; color: var(--text-soft);">
+                <div style="font-size:3rem;">🔒</div>
+                <h3>Resultados Pendientes</h3>
+                <p>Completa el test en la sección inicial para desbloquear tu informe.</p>
+                <button class="btn-main" onclick="showSection('view-intro'); updateNav(document.querySelector('.nav-item:first-child'))" style="margin-top:20px;">Ir al Test</button>
+            </div>
+
+            <!-- Contenido real (oculto por defecto) -->
+            <div id="report-real" style="display:none;">
+                <div class="force-3d-container" id="rep-icon"></div>
+                <h1 class="force-name" id="rep-name">NOMBRE</h1>
+                <p class="force-id" id="rep-id">"FRASE"</p>
+            </div>
+        </div>
+
+        <div class="report-body" id="rep-content">
+            <!-- El contenido se inyecta aquí -->
+        </div>
+    </section>
+
+    <!-- VISTA 3: MAPA -->
+    <section id="view-map" class="view-section">
+        <div class="map-header">
+            <h2 class="map-title">Mapa de Fuerzas</h2>
+            <p style="color:var(--text-soft)">Explora las 16 configuraciones de energía.</p>
+        </div>
+        <div class="map-grid" id="map-grid"></div>
+    </section>
+
+    <!-- MODAL DETALLE (MAPA) -->
+    <div class="modal-overlay" id="detail-modal" onclick="closeModal()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="mini-3d-icon" id="modal-icon" style="width:100px; height:100px;"></div>
+            <h2 class="mini-name" id="modal-name" style="font-size:2rem; margin-bottom:10px;">Nombre</h2>
+            <p id="modal-desc" style="color:#57606f;">Descripción</p>
+            <button class="btn-main" onclick="closeModal()" style="margin-top:20px; padding:10px 30px; font-size:0.9rem;">Cerrar</button>
+        </div>
+    </div>
+
+<script>
+    /* --- LÓGICA & DATOS --- */
+    const DB_FORCES = {
+        "INTJ": { name: "La Visión", phrase: "Ves lo que otros aún no pueden ver.", sections: { definition: "Tu mente es un arquitecto de futuros. Construyes sistemas complejos en tu imaginación y luego buscas la manera más eficiente de hacerlos realidad.", decisions: "Lógica estratégica pura. Ignoras lo que 'se siente bien' por lo que funciona.", energy: "Introvertida y enfocada. Necesitas aislamiento para procesar.", pressure: "Te vuelves crítico y te aíslas.", imbalance: "Cinismo intelectual.", evolution: "Integrar el factor humano en tus planes.", application: "Estrategia, Sistemas, Arquitectura." } },
+        "INFJ": { name: "La Profundidad", phrase: "Conectas significado con acción.", sections: { definition: "Buscas la verdad oculta y el propósito detrás de todo. Eres un consejero natural que ve el alma de las personas.", decisions: "Valores humanos y visión a largo plazo.", energy: "Reservada pero intensa.", pressure: "Agotamiento emocional por absorción.", imbalance: "Perfeccionismo paralizante.", evolution: "Poner límites claros.", application: "Psicología, Escritura, Mentoría." } },
+        "ENTJ": { name: "La Dirección", phrase: "Marcas rumbo y movilizas recursos.", sections: { definition: "Ves la ineficiencia como un enemigo. Tu instinto natural es tomar el mando y organizar el caos hacia una meta.", decisions: "Objetiva y rápida.", energy: "Extrovertida y ejecutiva.", pressure: "Te vuelves dominante.", imbalance: "Falta de empatía.", evolution: "Escuchar antes de mandar.", application: "Gerencia, Emprendimiento, Liderazgo." } },
+        "ENFJ": { name: "La Influencia", phrase: "Movilizas personas y despiertas potencial.", sections: { definition: "Eres un catalizador de crecimiento humano. Tu carisma natural hace que la gente quiera seguirte y mejorar.", decisions: "Armonía grupal.", energy: "Social y empática.", pressure: "Te olvidas de ti mismo.", imbalance: "Dependencia de aprobación.", evolution: "Aceptar el conflicto.", application: "Educación, Coaching, Política." } },
+        "INTP": { name: "La Precisión", phrase: "Desmontas la realidad para entenderla.", sections: { definition: "Tu mente es un laboratorio de ideas. No te interesan las reglas, sino los principios lógicos universales.", decisions: "Lógica analítica.", energy: "Mental e interna.", pressure: "Te vuelves cínico.", imbalance: "Parálisis por análisis.", evolution: "Ejecutar en el mundo real.", application: "Ciencia, Programación, Filosofía." } },
+        "INFP": { name: "El Equilibrio", phrase: "Te guían valores inquebrantables.", sections: { definition: "Un idealista sanador. Buscas que tu vida exterior sea un reflejo perfecto de tus valores interiores.", decisions: "Ética personal.", energy: "Suave y soñadora.", pressure: "Te retiras a la fantasía.", imbalance: "Decepción con la realidad.", evolution: "Materializar ideales.", application: "Arte, Activismo, Terapia." } },
+        "ENTP": { name: "La Expansión", phrase: "Desafías lo establecido para innovar.", sections: { definition: "El inventor incansable. Ves posibilidades donde otros ven problemas y te encanta debatir ideas.", decisions: "Posibilidades lógicas.", energy: "Explosiva y mental.", pressure: "Dispersión total.", imbalance: "No terminar nada.", evolution: "Disciplina y foco.", application: "Innovación, Debate, Marketing." } },
+        "ENFP": { name: "La Chispa", phrase: "Inspiras, inicias y conectas lo imposible.", sections: { definition: "Un espíritu libre que ve la vida como una aventura llena de conexiones. Tu entusiasmo es contagioso.", decisions: "Intuición y valores.", energy: "Contagiosa y variable.", pressure: "Ansiedad por rutina.", imbalance: "Exceso de estímulos.", evolution: "Sostener el aburrimiento.", application: "Comunicación, Artes, Diplomacia." } },
+        "ISTJ": { name: "El Núcleo", phrase: "Sostienes el mundo con fiabilidad.", sections: { definition: "El guardián del orden. Eres meticuloso, confiable y aseguras que las cosas funcionen como deben.", decisions: "Hechos y experiencia.", energy: "Constante.", pressure: "Rigidez catastrófica.", imbalance: "Resistencia al cambio.", evolution: "Flexibilidad.", application: "Finanzas, Leyes, Logística." } },
+        "ISFJ": { name: "La Base", phrase: "Proteges y cuidas desde el silencio.", sections: { definition: "Lealtad inquebrantable. Creas estabilidad y armonía para los que amas con atención al detalle.", decisions: "Impacto en las personas.", energy: "Cálida y servicial.", pressure: "Resentimiento silencioso.", imbalance: "Mártir.", evolution: "Expresar necesidades.", application: "Salud, Educación, Servicio." } },
+        "ESTJ": { name: "El Constructor", phrase: "Conviertes el caos en orden productivo.", sections: { definition: "Administrador nato. Organizas personas y recursos con eficiencia brutal para obtener resultados.", decisions: "Reglas y lógica.", energy: "Directa.", pressure: "Micro-gestión.", imbalance: "Dureza emocional.", evolution: "Paciencia.", application: "Administración, Militar, Gestión." } },
+        "ESFJ": { name: "La Trama", phrase: "Tejes la red que mantiene unidos a todos.", sections: { definition: "El corazón de la comunidad. Te aseguras de que todos estén bien y se respeten las normas sociales.", decisions: "Normas sociales.", energy: "Abierta y cuidadora.", pressure: "Crítica emocional.", imbalance: "Miedo al conflicto.", evolution: "Autonomía.", application: "Ventas, Hospitalidad, Comunidad." } },
+        "ISTP": { name: "La Adaptación", phrase: "Maestría técnica y respuesta inmediata.", sections: { definition: "El virtuoso. Entiendes cómo funcionan las cosas y las arreglas con eficiencia mínima.", decisions: "Utilidad lógica.", energy: "Observadora.", pressure: "Temeridad.", imbalance: "Apatía emocional.", evolution: "Compromiso.", application: "Ingeniería, Deportes, Artesanía." } },
+        "ISFP": { name: "El Pulso", phrase: "Expresas la verdad a través de la acción.", sections: { definition: "Artista de la vida. Vives el momento presente con una profunda sensibilidad estética.", decisions: "Valores estéticos.", energy: "Fluida.", pressure: "Pasividad.", imbalance: "Hedonismo.", evolution: "Estructura.", application: "Diseño, Música, Veterinaria." } },
+        "ESTP": { name: "El Impulso", phrase: "Acción radical en el aquí y ahora.", sections: { definition: "Fuerza pura. Te lanzas a la acción, resuelves problemas sobre la marcha y amas la adrenalina.", decisions: "Pragmatismo inmediato.", energy: "Física e inagotable.", pressure: "Riesgo excesivo.", imbalance: "Vacío interior.", evolution: "Introspección.", application: "Negocios, Emergencias, Riesgo." } },
+        "ESFP": { name: "El Horizonte", phrase: "Celebras la vida e invitas a otros a vivirla.", sections: { definition: "El animador. Tienes una inteligencia social increíble y haces que la vida sea divertida.", decisions: "Experiencia positiva.", energy: "Radiante.", pressure: "Angustia abstracta.", imbalance: "Evasión.", evolution: "Profundidad.", application: "Espectáculo, Turismo, RRPP." } }
+    };
+
+    function get3DSymbol(type) {
+        let gradientId = "grad-blue-3d"; 
+        if (["INFJ", "INFP", "ENFJ", "ENFP"].includes(type)) gradientId = "grad-earth-3d";
+        if (["ISTJ", "ISFJ", "ESTJ", "ESFJ"].includes(type)) gradientId = "grad-mystic-3d";
+        if (["ISTP", "ISFP", "ESTP", "ESFP"].includes(type)) gradientId = "grad-fire-3d";
+
+        const shapes = {
+            "INTJ": `<polygon points="60,20 100,50 100,90 60,120 20,90 20,50" fill="white" opacity="0.8" /><circle cx="60" cy="70" r="15" fill="white"/>`,
+            "INFJ": `<circle cx="60" cy="60" r="40" fill="none" stroke="white" stroke-width="4"/><circle cx="60" cy="60" r="20" fill="white"/>`,
+            "ENTJ": `<rect x="40" y="20" width="40" height="100" rx="10" fill="white" opacity="0.9"/><rect x="20" y="60" width="80" height="20" rx="5" fill="white"/>`,
+            "ENFJ": `<circle cx="60" cy="60" r="25" fill="white"/><path d="M60 10 L70 30 L60 50 L50 30 Z" fill="white" opacity="0.7"/><path d="M60 110 L70 90 L60 70 L50 90 Z" fill="white" opacity="0.7"/><path d="M10 60 L30 70 L50 60 L30 50 Z" fill="white" opacity="0.7"/><path d="M110 60 L90 70 L70 60 L90 50 Z" fill="white" opacity="0.7"/>`,
+            "INTP": `<rect x="30" y="30" width="60" height="60" fill="none" stroke="white" stroke-width="3"/><circle cx="30" cy="30" r="8" fill="white"/><circle cx="90" cy="90" r="8" fill="white"/><line x1="30" y1="30" x2="90" y2="90" stroke="white" stroke-width="2"/>`,
+            "INFP": `<path d="M60 20 Q100 20 100 60 Q100 100 60 100 Q20 100 20 60 Q20 20 60 20" fill="none" stroke="white" stroke-width="3"/><circle cx="60" cy="60" r="15" fill="white" opacity="0.6"/>`,
+            "ENTP": `<circle cx="40" cy="40" r="20" fill="white" opacity="0.8"/><circle cx="80" cy="80" r="20" fill="white" opacity="0.8"/><line x1="40" y1="40" x2="80" y2="80" stroke="white" stroke-width="4"/>`,
+            "ENFP": `<circle cx="60" cy="60" r="15" fill="white"/><circle cx="60" cy="30" r="10" fill="white" opacity="0.6"/><circle cx="90" cy="60" r="10" fill="white" opacity="0.6"/><circle cx="60" cy="90" r="10" fill="white" opacity="0.6"/><circle cx="30" cy="60" r="10" fill="white" opacity="0.6"/>`,
+            "ISTJ": `<rect x="35" y="35" width="50" height="50" rx="5" fill="white" opacity="0.9"/><rect x="45" y="45" width="30" height="30" rx="2" fill="none" stroke="#333" stroke-width="2" opacity="0.3"/>`,
+            "ISFJ": `<path d="M60 20 L100 100 H20 Z" fill="white" opacity="0.3"/><circle cx="60" cy="70" r="20" fill="white"/>`,
+            "ESTJ": `<rect x="20" y="20" width="30" height="80" fill="white" opacity="0.8"/><rect x="60" y="20" width="30" height="80" fill="white" opacity="0.8"/>`,
+            "ESFJ": `<circle cx="40" cy="60" r="25" fill="white" opacity="0.9"/><circle cx="80" cy="60" r="25" fill="white" opacity="0.9"/><rect x="40" y="55" width="40" height="10" fill="white"/>`,
+            "ISTP": `<polygon points="60,20 100,50 100,90 60,120 20,90 20,50" fill="none" stroke="white" stroke-width="4"/><circle cx="60" cy="70" r="10" fill="white"/>`,
+            "ISFP": `<path d="M20 60 Q60 20 100 60 T60 100" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>`,
+            "ESTP": `<path d="M30 90 L90 30" stroke="white" stroke-width="8" stroke-linecap="round"/><path d="M90 30 L90 60" stroke="white" stroke-width="8" stroke-linecap="round"/><path d="M90 30 L60 30" stroke="white" stroke-width="8" stroke-linecap="round"/>`,
+            "ESFP": `<circle cx="60" cy="60" r="30" fill="white"/><line x1="60" y1="10" x2="60" y2="110" stroke="white" stroke-width="2"/><line x1="10" y1="60" x2="110" y2="60" stroke="white" stroke-width="2"/>`
+        };
+
+        return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="55" fill="url(#${gradientId})" /><ellipse cx="40" cy="30" rx="30" ry="15" fill="white" opacity="0.3" transform="rotate(-45 40 30)"/><g transform="translate(0, 0) scale(0.6) translate(40, 40)">${shapes[type]}</g><path d="M30 90 Q60 110 90 90" stroke="white" stroke-width="2" opacity="0.2" fill="none"/></svg>`;
+    }
+
+    /* --- LÓGICA DE APLICACIÓN --- */
+    const QUESTIONS = [
+        { cat: "ENERGÍA", text: "Después de una semana agotadora, ¿qué te repara?", a: "La soledad y el silencio.", b: "El encuentro con amigos." },
+        { cat: "ENERGÍA", text: "En una conversación interesante:", a: "Escuchas más de lo que hablas.", b: "Hablas para pensar." },
+        { cat: "ENERGÍA", text: "Tu foco de atención natural es:", a: "Tu mundo interior.", b: "El mundo exterior." },
+        { cat: "ENERGÍA", text: "Trabajas mejor:", a: "Sin interrupciones.", b: "En colaboración activa." },
+        { cat: "ENERGÍA", text: "Ante un problema, primero:", a: "Reflexionas.", b: "Actúas o consultas." },
+        { cat: "PERCEPCIÓN", text: "Confías más en:", a: "Tu experiencia concreta.", b: "Tu corazonada o intuición." },
+        { cat: "PERCEPCIÓN", text: "Prefieres instrucciones que sean:", a: "Paso a paso y literales.", b: "Generales y conceptuales." },
+        { cat: "PERCEPCIÓN", text: "Te atrae más:", a: "La realidad tangible.", b: "El significado oculto." },
+        { cat: "PERCEPCIÓN", text: "Eres más:", a: "Realista.", b: "Imaginativo." },
+        { cat: "PERCEPCIÓN", text: "Valoras más:", a: "La utilidad práctica.", b: "La novedad y la idea." },
+        { cat: "DECISIÓN", text: "Al tomar una decisión difícil priorizas:", a: "La lógica objetiva.", b: "La armonía y las personas." },
+        { cat: "DECISIÓN", text: "Un buen argumento debe ser:", a: "Racional y coherente.", b: "Empático y humano." },
+        { cat: "DECISIÓN", text: "Te consideras más:", a: "Analítico.", b: "Compasivo." },
+        { cat: "DECISIÓN", text: "Es peor ser:", a: "Injusto.", b: "Cruel." },
+        { cat: "DECISIÓN", text: "Te convence más:", a: "Un dato duro.", b: "Una historia personal." },
+        { cat: "ACCIÓN", text: "Prefieres tener tu vida:", a: "Planificada y ordenada.", b: "Abierta y espontánea." },
+        { cat: "ACCIÓN", text: "Las fechas límite te:", a: "Ayudan a organizarte.", b: "Estresan y limitan." },
+        { cat: "ACCIÓN", text: "Sientes satisfacción al:", a: "Cerrar decisiones.", b: "Mantener opciones abiertas." },
+        { cat: "ACCIÓN", text: "Trabajas mejor con:", a: "Estructura clara.", b: "Flexibilidad total." },
+        { cat: "ACCIÓN", text: "Tu lema sería:", a: "Primero el deber.", b: "Veamos qué pasa." }
+    ];
+
+    let currentQ = 0;
+    let scores = { I:0, E:0, S:0, N:0, T:0, F:0, J:0, P:0 };
+
+    // Iniciar
+    loadQuestion();
+    renderMap();
+
+    function showSection(id) {
+        document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo(0,0);
+    }
+
+    function loadQuestion() {
+        const q = QUESTIONS[currentQ];
+        const pct = (currentQ / QUESTIONS.length) * 100;
+        document.getElementById('progress').style.width = pct + "%";
+        
+        const card = document.getElementById('q-card');
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(15px)';
+        
+        setTimeout(() => {
+            document.getElementById('q-cat').innerText = q.cat;
+            document.getElementById('q-text').innerText = q.text;
+            document.getElementById('opt-a').innerText = q.a;
+            document.getElementById('opt-b').innerText = q.b;
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, 200);
+    }
+
+    function answer(choice) {
+        if (currentQ < 5) { (choice === 0) ? scores.I++ : scores.E++; }
+        else if (currentQ < 10) { (choice === 0) ? scores.S++ : scores.N++; }
+        else if (currentQ < 15) { (choice === 0) ? scores.T++ : scores.F++; }
+        else { (choice === 0) ? scores.J++ : scores.P++; }
+
+        currentQ++;
+        if (currentQ < QUESTIONS.length) loadQuestion();
+        else finishTest();
+    }
+
+    function finishTest() {
+        // Cálculo MBTI
+        let code = "";
+        code += (scores.I >= scores.E) ? "I" : "E";
+        code += (scores.N >= scores.S) ? "N" : "S"; 
+        code += (scores.T >= scores.F) ? "T" : "F";
+        code += (scores.J >= scores.P) ? "J" : "P";
+
+        const data = DB_FORCES[code];
+
+        // Ocultar Placeholder y mostrar contenido Real
+        document.getElementById('report-placeholder').style.display = 'none';
+        document.getElementById('report-real').style.display = 'block';
+
+        // Renderizar Reporte
+        document.getElementById('rep-icon').innerHTML = get3DSymbol(code);
+        document.getElementById('rep-name').innerText = data.name;
+        document.getElementById('rep-id').innerText = `"${data.phrase}"`;
+
+        let html = `
+            <div class="insight-card"><div class="insight-title">Esencia</div><p class="insight-text">${data.sections.definition}</p></div>
+            <div class="insight-card"><div class="insight-title">Cómo Decides</div><p class="insight-text">${data.sections.decisions}</p></div>
+            <div class="insight-card"><div class="insight-title">Tu Energía</div><p class="insight-text">${data.sections.energy}</p></div>
+            <div class="insight-card"><div class="insight-title">Bajo Presión</div><p class="insight-text" style="color:var(--coral); font-weight:700;">${data.sections.pressure}</p></div>
+            <div class="insight-card"><div class="insight-title">Evolución</div><p class="insight-text" style="color:var(--deep-blue); font-weight:700;">${data.sections.evolution}</p></div>
+            <div class="insight-card"><div class="insight-title">Áreas de Poder</div><p class="insight-text">${data.sections.application}</p></div>
+        `;
+        document.getElementById('rep-content').innerHTML = html;
+        
+        // Ir al reporte y actualizar Nav
+        showSection('view-report');
+        updateNav(document.querySelector('.nav-item:nth-child(2)'));
+    }
+
+    function renderMap() {
+        const grid = document.getElementById('map-grid');
+        grid.innerHTML = '';
+        for (const [key, val] of Object.entries(DB_FORCES)) {
+            let item = document.createElement('div');
+            item.className = 'force-bubble';
+            item.innerHTML = `<div class="mini-3d-icon">${get3DSymbol(key)}</div><div class="mini-name">${val.name}</div>`;
+            item.onclick = () => openModal(key);
+            grid.appendChild(item);
+        }
+    }
+
+    function openModal(code) {
+        const data = DB_FORCES[code];
+        document.getElementById('modal-icon').innerHTML = get3DSymbol(code);
+        document.getElementById('modal-name').innerText = data.name;
+        document.getElementById('modal-desc').innerText = data.sections.definition;
+        document.getElementById('detail-modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('detail-modal').style.display = 'none';
+    }
+
+    function updateNav(el) {
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+        if(el) el.classList.add('active');
+    }
+</script>
+</body>
+</html>
